@@ -1,0 +1,184 @@
+{
+  "attempt": "workflow_attempt_17",
+  "model": "workflow_attempt_16 candidate a15_gated",
+  "pooled_oof_85": 0.2318840764610466,
+  "pooled_oof_86": 0.24391559549695452,
+  "bootstrap_85": {
+    "median": 0.23148008562051992,
+    "mean": 0.2317423699542916,
+    "p05": 0.22066301032563512,
+    "p25": 0.22694767387908465,
+    "p75": 0.2363438406740203,
+    "p95": 0.24373420397567777,
+    "expected_abs_error_at_median": 0.005559174384565852
+  },
+  "bootstrap_86": {
+    "median": 0.23453560716783325,
+    "mean": 0.2428763821587227,
+    "p05": 0.22178021052009253,
+    "p95": 0.2790225642436203,
+    "share_of_draws_with_stock_11": 0.2622107275512837
+  },
+  "stock_11_profile": {
+    "nearest": [
+      {
+        "stock_id": 123,
+        "set": "test",
+        "distance": 3.0972918242867635
+      },
+      {
+        "stock_id": 74,
+        "set": "train",
+        "distance": 4.110571265475084
+      },
+      {
+        "stock_id": 94,
+        "set": "train",
+        "distance": 4.538629863453178
+      },
+      {
+        "stock_id": 72,
+        "set": "train",
+        "distance": 4.655146055528874
+      },
+      {
+        "stock_id": 39,
+        "set": "train",
+        "distance": 4.691277916554037
+      },
+      {
+        "stock_id": 98,
+        "set": "test",
+        "distance": 4.972945282286517
+      },
+      {
+        "stock_id": 85,
+        "set": "train",
+        "distance": 4.986613043441878
+      },
+      {
+        "stock_id": 100,
+        "set": "test",
+        "distance": 5.187479831430035
+      }
+    ],
+    "nearest_distance": 3.0972918242867635,
+    "median_nearest_neighbor_distance": 0.22927640224085583
+  },
+  "difficulty": {
+    "constant": {
+      "columns": [],
+      "loo_mae_log": 0.21269353939550442,
+      "beta": [],
+      "estimate": 0.23188681734744113,
+      "estimate_unclipped": 0.23188681734744113
+    },
+    "volatility": {
+      "columns": [
+        "log_rv"
+      ],
+      "loo_mae_log": 0.2088439454808492,
+      "beta": [
+        0.08203976845309921
+      ],
+      "estimate": 0.23285588848415226,
+      "estimate_unclipped": 0.23260052492100353
+    },
+    "liquidity": {
+      "columns": [
+        "log_size",
+        "log_spread",
+        "log_rv_over_spread"
+      ],
+      "loo_mae_log": 0.1596855609098382,
+      "beta": [
+        0.037226480579779744,
+        0.03992664584893327,
+        -0.13057226315760315
+      ],
+      "estimate": 0.2342132384621387,
+      "estimate_unclipped": 0.23444880159188625
+    },
+    "full_profile": {
+      "columns": [
+        "log_rv",
+        "log_size",
+        "log_spread",
+        "log_rv_over_spread",
+        "trade_seconds",
+        "n_book"
+      ],
+      "loo_mae_log": 0.14509932485790572,
+      "beta": [
+        -0.053933834971891456,
+        0.11382171011994614,
+        0.0508447709602817,
+        -0.08047865354127684,
+        0.18043175784084087,
+        -0.3064779939140441
+      ],
+      "estimate": 0.23644795197740706,
+      "estimate_unclipped": 0.23979774612570937
+    },
+    "knn_5": {
+      "columns": [
+        "log_rv",
+        "log_size",
+        "log_spread",
+        "log_rv_over_spread",
+        "trade_seconds",
+        "n_book"
+      ],
+      "loo_mae_log": 0.11773229440576868,
+      "estimate": 0.23325332839767385
+    },
+    "knn_10": {
+      "columns": [
+        "log_rv",
+        "log_size",
+        "log_spread",
+        "log_rv_over_spread",
+        "trade_seconds",
+        "n_book"
+      ],
+      "loo_mae_log": 0.12275469376075973,
+      "estimate": 0.23218120419963278
+    }
+  },
+  "bootstrap_test_matched": {
+    "median": 0.23293756837413948,
+    "p05": 0.22223752231752472,
+    "p95": 0.2447157787327545,
+    "training_stocks_drawn": 66
+  },
+  "test_vs_train_profile_medians": {
+    "log_rv": {
+      "train": -5.8118742780376484,
+      "test": -5.724608999121847
+    },
+    "log_size": {
+      "train": 5.748391127718083,
+      "test": 5.601621918315816
+    },
+    "log_spread": {
+      "train": -7.731257871294043,
+      "test": -7.567457740414113
+    },
+    "log_rv_over_spread": {
+      "train": 1.9806933457735842,
+      "test": 1.8060033475936579
+    },
+    "trade_seconds": {
+      "train": 66.0,
+      "test": 52.0
+    },
+    "n_book": {
+      "train": 385.0,
+      "test": 334.5
+    }
+  },
+  "difficulty_best": "knn_5",
+  "difficulty_used": true,
+  "estimate": 0.23325332839767385,
+  "estimate_source": "difficulty model (knn_5)"
+}

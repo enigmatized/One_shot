@@ -1,0 +1,25 @@
+<section id="validation" class="alt">
+<div class="serape"></div>
+<p class="eyebrow">How every score was measured</p>
+<h2>Every score comes from stocks the model never trained on</h2>
+<div class="cards">
+<div class="card">
+<p class="tag">Out of fold</p>
+<h3>Five folds split by stock</h3>
+<p>86 stocks in 5 groups. Train on 4, predict the 5th, rotate. Each stock’s forecast comes from a model that never saw it, as with the 26 test stocks.</p>
+</div>
+<div class="card">
+<p class="tag">Scored like the test</p>
+<h3>Weights of 1 / target²</h3>
+<p>Squared error makes a 10% miss in a wild window cost 100× one in a calm window. Dividing by target² makes both cost the same: RMSPE.</p>
+</div>
+<div class="card">
+<p class="tag">One stock to watch</p>
+<h3>Stock 11: 1% of rows, 18% of the error</h3>
+<p>A very deep book with a wide spread. Some windows barely move, so their targets are near zero. We report it separately throughout.</p>
+</div>
+</div>
+<div class="band"><p>Assignment rules kept throughout: each feature uses one stock and one 10-minute window; <b>stock_id</b> is never a feature; <b>time_id</b> is not treated as a clock.</p></div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>3</p></div>
+<aside>Three design choices sit under every number. One, out of fold by stock: the 86 training stocks are split into five groups; we train on four, predict the fifth, and rotate, so every stock gets a forecast from a model that never saw it. The test stocks are unseen stocks, so this is the honest rehearsal. A random row split would leak each stock’s usual level of volatility and flatter every model. Two, the weights. RMSPE scores percentage misses, but a tree minimizes squared misses. Take a 10% miss in a calm window, actual 0.001, and in a wild one, actual 0.010. The squared misses are 0.00000001 and 0.000001: the wild window counts a hundred times more, so the tree would only care about wild windows. Multiply each by one over the actual squared and both become 0.01, the squared percentage miss. Now the tree trains on exactly what RMSPE measures. Three: one training stock, stock 11, has an enormous, wide-spread book. It is one percent of the rows but about eighteen percent of the squared error, and it nearly fooled our feature selection.</aside>
+</section>

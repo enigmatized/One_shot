@@ -1,0 +1,17 @@
+<section id="nets" class="alt">
+<div class="serape"></div>
+<p class="eyebrow">Tuning the neural networks</p>
+<h2>Fifteen nets: on ordinary stocks the architecture barely mattered</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/2625bbe6d66e1bb327b6c47925e175a9" alt="Scatter of fifteen network settings at seed 0. Horizontal axis: RMSPE on the 85 ordinary stocks, from about 0.2326 to 0.2417. Vertical axis: RMSPE on stock 11, from about 0.51 to 1.12. One-hidden-layer nets sit high, 0.70 to 1.12 on stock 11; two- and three-layer nets sit low, about 0.51 to 0.64, except two layers without dropout at 0.94. The best tested net, 2 × 128, is at 0.2329 and 0.58. Dropout 0.3 and three layers of 32 are the two far-right points."></div>
+<div class="side">
+<p class="kicker">15 settings, 80-epoch cap</p>
+<p>On the 85 stocks, 13 of 15 fall within 0.005.</p>
+<p>Depth mainly fixes stock 11, so the 86-stock and 85-stock rankings disagree.</p>
+<p>Best, 2 × 128: 0.2325 on the 85, a tie with the seed-averaged small net.</p>
+<p class="note">Tuning bought robustness on the odd stock, not accuracy on ordinary ones.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>15</p></div>
+<aside>Our first two nets were picked by hand: a small net with one hidden layer of 32 units, and a wide net of 128 then 64 units with dropout and weight decay. Both are trained directly on RMSPE with a softplus output, so a forecast can never be negative, and the number of epochs is chosen by early stopping on training stocks only. Then we searched the architecture properly, with an 80-epoch cap: one, two or three hidden layers of 32, 64 or 128 units; dropout 0, 0.1 or 0.3; three learning rates; plus the two original nets as controls. Fifteen settings, same 38 features, same five stock folds. Each dot is one setting. Left to right is the error on the 85 ordinary stocks: thirteen of fifteen sit within half a hundredth. Only too much regularization, dropout 0.3 or three narrow layers, is clearly worse. Up and down is stock 11 alone: one-layer nets, in orange, are far worse on it. So a ranking on all 86 stocks rewards depth, and a ranking on the 85 does not; we report that disagreement rather than pick the population that flatters a winner. The best tested net, two layers of 128, scores 0.2325 on the 85 averaged over three seeds. That ties the seed-averaged small net, so tuning bought robustness on stock 11, not a better forecast for ordinary stocks. It beats the original wide net on 67 of 85 stocks. The submitted file was not changed.</aside>
+</section>

@@ -1,0 +1,77 @@
+{
+  "attempt": "workflow_attempt_19",
+  "run_id": "a8c869a80a53ea5c10c3aac9b98c8402be277d35603a32cf08e584cc0c9bfa99",
+  "status": "complete",
+  "rows": 329352,
+  "stocks": 86,
+  "inner_member_fits": 500,
+  "stages": [
+    {
+      "candidate": "tree",
+      "pooled_86": 0.26096252449853446,
+      "pooled_85": 0.23653083427176494,
+      "stock_11": 1.0493587990465534
+    },
+    {
+      "candidate": "specialists",
+      "pooled_86": 0.2545626002486024,
+      "pooled_85": 0.2327686287433591,
+      "stock_11": 0.9836155343204482
+    },
+    {
+      "candidate": "equal_blend",
+      "pooled_86": 0.2469950782225198,
+      "pooled_85": 0.2339971218898315,
+      "stock_11": 0.7696581643149781
+    },
+    {
+      "candidate": "nested_fitted_blend",
+      "pooled_86": 0.2486169109629298,
+      "pooled_85": 0.23226522790451465,
+      "stock_11": 0.8544750611447495
+    },
+    {
+      "candidate": "nested_gated_blend",
+      "pooled_86": 0.2437164035546085,
+      "pooled_85": 0.23218553436966274,
+      "stock_11": 0.7251209703548098
+    },
+    {
+      "candidate": "legacy_gated_blend",
+      "pooled_86": 0.24391559549695457,
+      "pooled_85": 0.2318840764610466,
+      "stock_11": 0.7389474648478728
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline": "specialists",
+      "delta_86": -0.010846196693993893,
+      "delta_85": -0.0005830943736963579,
+      "folds_lower_86": 4,
+      "folds_lower_85": 4,
+      "stocks_lower_86": 70,
+      "stocks_lower_85": 69
+    },
+    {
+      "baseline": "equal_blend",
+      "delta_86": -0.003278674667911291,
+      "delta_85": -0.0018115875201687448,
+      "folds_lower_86": 5,
+      "folds_lower_85": 5,
+      "stocks_lower_86": 61,
+      "stocks_lower_85": 60
+    },
+    {
+      "baseline": "legacy_gated_blend",
+      "delta_86": -0.0001991919423460775,
+      "delta_85": 0.00030145790861613175,
+      "folds_lower_86": 1,
+      "folds_lower_85": 0,
+      "stocks_lower_86": 22,
+      "stocks_lower_85": 21
+    }
+  ],
+  "interpretation": "Nested evaluation of a previously developed, frozen recipe; not independent of historical model selection.",
+  "submission_changed": false
+}

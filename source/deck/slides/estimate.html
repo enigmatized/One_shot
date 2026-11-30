@@ -1,0 +1,16 @@
+<section id="estimate">
+<div class="serape"></div>
+<p class="eyebrow">Half the competition rank</p>
+<h2>Our estimate depends on which stocks land in the test set</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/d0f3788cfecb9fd4c0e3245427922e6c" alt="Histograms of pooled RMSPE for 20,000 random sets of 26 training stocks. Drawn from the 85 ordinary stocks: one hump centred near 0.231, median 0.2315. Allowing stock 11: extra humps near 0.27 and 0.30."></div>
+<div class="side">
+<p class="kicker">Resample 26 stocks, 20,000 times</p>
+<p>Each draw is a test set the size of the real one, scored with our out-of-fold errors.</p>
+<p>Without stock 11: median 0.2315, and 90% of draws fall between 0.221 and 0.244.</p>
+<p>With stock 11 allowed, one copy moves the score to about 0.27. No test stock looks like it (next slide).</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>22</p></div>
+<aside>The competition ranks how close our estimate is to the real score as heavily as the score itself, so we estimated it as carefully as we modelled. Take every training stock’s out-of-fold errors, draw 26 stocks at random, the size of the test set, compute the pooled RMSPE, and repeat twenty thousand times. Without stock 11 the median is 0.2315, and nine draws in ten fall within about a hundredth either side. The orange humps show what one copy of a stock like 11 would do: 0.27, two copies 0.30. So the key question is whether the test set has such a stock.</aside>
+</section>

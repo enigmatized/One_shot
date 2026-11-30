@@ -1,0 +1,38 @@
+<section id="cover" class="cover" data-transition="fade">
+<svg class="cover-art" style="position:absolute; left:1100px; top:0px; width:820px; height:1080px;" aria-label="Desert sun setting behind layered mesas, with two palm trees in silhouette" viewBox="0 0 820 1080" width="820" height="1080" xmlns="http://www.w3.org/2000/svg">
+<circle cx="470" cy="470" r="200" fill="#E3A33B"/>
+<rect x="250" y="520" width="440" height="12" fill="#173A36"/>
+<rect x="250" y="560" width="440" height="16" fill="#173A36"/>
+<rect x="250" y="602" width="440" height="20" fill="#173A36"/>
+<rect x="250" y="644" width="440" height="26" fill="#173A36"/>
+<path d="M0 760 L150 760 L185 690 L370 690 L405 760 L560 760 L590 700 L760 700 L790 760 L820 760 L820 1080 L0 1080 Z" fill="#7A3B22"/>
+<path d="M0 860 L240 860 L275 800 L470 800 L510 860 L820 860 L820 1080 L0 1080 Z" fill="#B5532A"/>
+<path d="M0 960 L820 960 L820 1080 L0 1080 Z" fill="#5A2C18"/>
+<g fill="none" stroke="#0F2724" stroke-linecap="round">
+<path d="M190 1080 C 200 900, 215 720, 265 560" stroke-width="20"/>
+<path d="M265 560 Q 165 505 85 585" stroke-width="16"/>
+<path d="M265 560 Q 195 465 105 465" stroke-width="16"/>
+<path d="M265 560 Q 275 450 365 425" stroke-width="16"/>
+<path d="M265 560 Q 375 505 440 585" stroke-width="16"/>
+<path d="M265 560 Q 335 545 370 650" stroke-width="14"/>
+<path d="M265 560 Q 195 560 150 660" stroke-width="14"/>
+<path d="M665 1080 C 672 960, 680 860, 712 760" stroke-width="14"/>
+<path d="M712 760 Q 645 722 595 775" stroke-width="11"/>
+<path d="M712 760 Q 668 700 610 702" stroke-width="11"/>
+<path d="M712 760 Q 722 690 785 676" stroke-width="11"/>
+<path d="M712 760 Q 780 730 815 785" stroke-width="11"/>
+<path d="M712 760 Q 752 760 772 830" stroke-width="10"/>
+</g>
+</svg>
+<div style="display:flex; flex-direction:column;">
+<p class="eyebrow">Optiver realized volatility</p>
+<h1>Forecasting The Future</h1>
+</div>
+<div class="stats">
+<div class="stat"><p class="v">0.345</p><p class="l">Naive forecast: last window’s volatility</p></div>
+<div class="stat"><p class="v">0.244</p><p class="l">Our regime-weighted blend, out of fold on all 86 training stocks</p></div>
+<div class="stat"><p class="v hl">0.233</p><p class="l">Our submitted RMSPE estimate for the 26 test stocks</p></div>
+</div>
+<p class="byline">Garrett Peuse · November 2026</p>
+<aside>Open with the three numbers. RMSPE, lower is better. The naive forecast says the next ten minutes look like the last ten: 0.345. Our final model is a blend of XGBoost and neural nets, weighted by volatility regime: 0.244, measured only on stocks each model never trained on. The third number is the estimate we submitted for the hidden test stocks, 0.233, and the last part of the talk explains why it is lower than 0.244. Everything in between is how we got there, including what did not work.</aside>
+</section>

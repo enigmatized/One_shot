@@ -1,0 +1,17 @@
+<section id="whyfeatures">
+<div class="serape"></div>
+<p class="eyebrow">Feature selection, the evidence</p>
+<h2>Why these 38: every group earns its place</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/93d67ec5c8466a086147e8f97f648a8b" alt="Left: RMSPE on 85 stocks, naive forecast 0.328, a tree on the 7 volatility columns 0.248, a tree on all 38 columns 0.237. Right: for each group removed and the tree refit, how many of 85 ordinary stocks got worse: spread 84 (4 of 5 folds), trades 79 (5 of 5 folds), clock of variance 74 (4 of 5), volatility extras 71 (4 of 5), book size 54 (4 of 5). A dashed line marks half of the 85."></div>
+<div class="side">
+<p class="kicker">Two tests, on held-out stocks</p>
+<p><b>Remove</b> a group and refit: who gets worse? <b>Shuffle</b> it: how much does the error rise?</p>
+<p>Shuffle: volatility +0.73, spread +0.08, trades +0.03, clock +0.006, book +0.003.</p>
+<p>Spread and trades carry what nothing else does.</p>
+<p class="note">Book size is the weakest group: within noise pooled, but 54 of 85 stocks still get worse. *The volatility test keeps rv_wap.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>12</p></div>
+<aside>The last slide showed that automatic selection was fooled by one stock. So here is the evidence that each group we kept earns its place, measured on held-out stocks with the final tree. Left: the scale. The naive forecast is 0.328 on the 85 ordinary stocks. A tree that sees only the seven volatility columns already gets to 0.248, because it learns that volatility mean-reverts. The other 31 columns take it to 0.237. Right: two tests per group. First, remove the group, refit, and count how many of the 85 stocks got worse. Second, keep the fitted model and shuffle that group's values across windows, so the model's inputs become nonsense, and see how far the error rises. Shuffling shows what the model leans on: volatility by far, the error jumps by 0.73. Removing shows what is irreplaceable. The extra volatility columns, like midpoint volatility, can be removed because they are near-copies of WAP volatility, which always stays; the model just uses the copy. Spread and trades carry information nothing else has: removing spread hurts 84 of 85 stocks, and removing trades hurts all five folds. The clock of variance hurts 74 of 85. Book size is the weakest, and I want to be honest about that: its pooled change is inside the seed noise, but removing it still hurts 54 of 85 stocks and four of five folds, which is why we kept it. We did not use XGBoost's built-in importance ranking, because it splits credit between near-duplicate columns and would understate a group like volatility. One seed, so differences under about 0.001 are noise; the stock counts are the steadier evidence.</aside>
+</section>

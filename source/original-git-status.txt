@@ -1,0 +1,9 @@
+ M presentation/figures/01_journey.png
+ M presentation/make_figures.py
+?? presentation/feature_evidence.py
+?? presentation/figures/06_window_paths.png
+?? presentation/figures/07_tested_shape.png
+?? presentation/figures/08_tested_burst.png
+?? presentation/figures/09_why_features.png
+?? presentation/figures/10_pull_toward_normal.png
+?? presentation/figures/feature_evidence.json

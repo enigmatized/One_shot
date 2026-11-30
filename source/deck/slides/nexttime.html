@@ -1,0 +1,28 @@
+<section id="nexttime">
+<div class="serape"></div>
+<p class="eyebrow">Wrap-up</p>
+<h2>What we learned, and what we would try next</h2>
+<div class="twocol">
+<div>
+<h3>What we learned</h3>
+<ul>
+<li>How you validate matters more than any one feature: hold out whole stocks.</li>
+<li>Report seeds and stock counts, not one pooled number. One stock nearly chose our features.</li>
+<li>Mixing different model types beat tuning any single one.</li>
+<li>Estimating our own error is a modelling problem too.</li>
+</ul>
+</div>
+<div>
+<h3>With more time</h3>
+<ul>
+<li>Tuned 80-epoch nets as blend members, rebuilding the blend and the estimate.</li>
+<li>Sequence models on the 600-second path itself, beyond the feed-forward scope here.</li>
+<li>Blend weights that vary smoothly with volatility instead of by thirds.</li>
+<li>Stability selection: repeat block removal over resampled stocks and keep what survives most often.</li>
+</ul>
+</div>
+</div>
+<div class="band" style="margin-top:56px;"><p><b>Submitted:</b> the regime-weighted blend of four models × five seeds, refit on all 86 training stocks · 99,580 test forecasts · estimated RMSPE <b>0.233</b>.</p></div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>24</p></div>
+<aside>Close on the lessons. Validation design carried this project: grouping by stock, and reading results stock by stock, is what kept one outlier from choosing our model. Combining trees and nets beat tuning either alone: the best tuned net still does not beat the blend on the 85 ordinary stocks. And estimating our own error turned into a small modelling problem of its own. With more time: put the tuned 80-epoch nets into the blend, which means rebuilding the blend and the estimate; sequence models on the raw ten-minute path; smoother regime weights; and a stability-selection version of our feature selection. Then take questions.</aside>
+</section>

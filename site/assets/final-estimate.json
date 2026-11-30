@@ -1,0 +1,6 @@
+{
+  "file": "workflow_attempt_17/outputs/final_submission.csv",
+  "model": "workflow_attempt_15 gated blend",
+  "estimated_rmspe": 0.2333,
+  "source": "difficulty model (knn_5)"
+}

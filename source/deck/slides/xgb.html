@@ -1,0 +1,16 @@
+<section id="xgb">
+<div class="serape"></div>
+<p class="eyebrow">Tuning XGBoost</p>
+<h2>Shallow trees won, and tuning moved the error by less than 0.001</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/5e50d6e0984f22d79f38006bebfcbbfe" alt="Line chart of cross-validated RMSPE by max_depth 2 to 8. The five-fold mean is lowest at depth 3; without the fold holding stock 11 the curve is flat from depth 3 to 5 and rises at 8."></div>
+<div class="side">
+<p class="kicker">Chosen settings</p>
+<p>Depth 3, 200 trees, learning rate 0.1, child weight 5, lambda 1, 80% row and column sampling.</p>
+<p>The weights 1 / target² bottom out near 200, so child-weight limits did nothing until the weights were rescaled to mean 1.</p>
+<p>Held-out RMSPE: 0.2422 before tuning, 0.2417 after.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>13</p></div>
+<aside>XGBoost tuning, in stages on the training stocks only. Depth first: three won the five-fold mean. Deeper trees fit stock 11’s noise and got worse. Then trees and learning rate: 200 at 0.1. One useful discovery: with weights of one over target squared, every row weighs at least about two hundred, so the minimum child weight grid could never bind. Rescaling the weights to mean one fixed that, and the search settled on child weight 5. The honest result is that tuning moved the held-out error by about half a thousandth. The model was already near what these features allow.</aside>
+</section>

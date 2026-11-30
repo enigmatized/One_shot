@@ -1,0 +1,12 @@
+<section id="blendresult" class="dark" style="padding:128px;">
+<div class="serape"></div>
+<div style="display:flex; flex-direction:row; gap:80px; align-items:center; height:824px;">
+<div style="display:flex; flex-direction:column; gap:36px; width:840px;">
+<p class="eyebrow">Blend against the first submission</p>
+<p class="statement">0.261 → 0.244</p>
+<p class="statement-sub">Out-of-fold RMSPE on all 86 training stocks. Lower on 5 of 5 folds and 83 of 86 stocks. Without stock 11: 0.237 → 0.232. Refitting the weights fully nested (500 extra fits): 0.2437.</p>
+</div>
+<div class="darkfig"><img src="/_blob/ce69187a66813624500f6d435407c35f" alt="Scatter of each stock's RMSPE under the first-submission tree against the blend; 83 of 86 stocks lie below the diagonal, and stock 11 improves from about 1.03 to 0.74."></div>
+</div>
+<aside>The headline. Same 38 features, same folds. The single tree we first submitted scored 0.261 out of fold. The blend scores 0.244. The point I want to make is the picture: each dot is a stock, and 83 of 86 sit below the line. This is not one stock moving the average, which is the trap we fell into in feature selection. It is almost every stock getting a little better. One check on honesty: the blend weights were learned from forecasts made by models that had partly trained on the scored fold. So we redid it fully nested, retraining all four members inside each training set, 500 extra fits, and learning the weights only from those. The score was 0.2437 against 0.2439. The weights were not flattering us. What nesting cannot undo is that we chose the recipe after seeing these folds.</aside>
+</section>

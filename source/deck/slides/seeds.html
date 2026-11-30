@@ -1,0 +1,16 @@
+<section id="seeds">
+<div class="serape"></div>
+<p class="eyebrow">Tuning, read honestly</p>
+<h2>A 30-epoch cap, not the seed, made the wide net unstable</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/fee6e2bf7f1dd2c5d58085df47e41331" alt="Dot plot of RMSPE on 85 stocks for five random seeds of each model. Tree range 0.0009, specialists 0.0004, small net about 0.001, wide net with a 30-epoch cap 0.0258, wide net with early stopping 0.0037."></div>
+<div class="side">
+<p class="kicker">Same data, same settings, five seeds</p>
+<p>Capped at 30 epochs, the wide net spans 0.240 to 0.265.</p>
+<p>At 80 epochs it improves, 0.250 to 0.237, and the spread falls to 0.004. In the tuning sweep it was about 0.001.</p>
+<p>The submitted blend uses the capped nets, each averaged over five seeds.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>16</p></div>
+<aside>Each dot is the same model on the same data with only the random seed changed. Trees are stable to about a thousandth. The wide net, stopped at 30 epochs, swung by 0.026 between seeds. We first read that as seed noise. It was mostly undertraining: most fits hit the 30-epoch cap before early stopping could act. With the cap at 80, the wide net is better, 0.250 to 0.237 on the 85 stocks, and its seed spread drops to 0.004; in the fifteen-net sweep the finalists moved by about a thousandth between seeds, smaller than the differences between settings. The submitted blend was built with the 30-epoch nets, which is why every member is the average of five seeds: averaging removes most of that variation. Retraining the nets longer and rebuilding the blend improved it by only 0.0005, under our pre-set margin, so the file stayed as it was.</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="features">
+<div class="serape"></div>
+<p class="eyebrow">Feature construction</p>
+<h2>About 90 features built from the book and trades; 38 in the final model</h2>
+<table class="ftable">
+<tr><th style="width:30%">Group</th><th style="width:10%">Columns</th><th style="width:46%">What it measures</th><th style="width:14%">Final model</th></tr>
+<tr><td>Volatility</td><td>7</td><td>WAP and midpoint realized vol, first and last two minutes, book updates</td><td>Yes</td></tr>
+<tr><td>Spread</td><td>5</td><td>Level, peak, variability, closing value, change</td><td>Yes</td></tr>
+<tr><td>Trades</td><td>8</td><td>Volume, orders, active seconds, trade-price volatility</td><td>Yes</td></tr>
+<tr><td>Book size and imbalance</td><td>6</td><td>Depth at the best level, bid–ask imbalance and its change</td><td>Yes</td></tr>
+<tr><td>Clock of variance</td><td>12</td><td>Share of variance in each minute, its centre, heaviest minute</td><td>Yes</td></tr>
+<tr><td>Price path and path groups</td><td>5 + k-means</td><td>Return, range, drawdown, run-up; clusters of minute shares</td><td>Tested</td></tr>
+<tr><td>Decomposition and liquidity</td><td>14</td><td>WAP vs midpoint; spread, imbalance and depth together</td><td>Tested</td></tr>
+<tr><td>Path regression and reversal</td><td>15</td><td>Trend and mean reversion on a 5-second grid</td><td>Tested</td></tr>
+<tr><td>Burst and sampling clocks</td><td>18</td><td>Heaviest minute’s aftermath; volatility read every 5, 15, 30 s</td><td>Tested</td></tr>
+</table>
+<div class="pg"><p>Optiver volatility forecasting</p><p>4</p></div>
+<aside>Feature groups, high level. The first five groups are the model: current volatility, the spread, trading activity, book depth and imbalance, and where inside the ten minutes the variance happened. That last group, the clock of variance, was the most useful addition after volatility itself. The bottom four rows are ideas we built and tested one at a time on the same folds: price-path shape, a WAP versus midpoint decomposition, joint liquidity conditions, trend and reversal, burst recovery, and volatility on coarser clocks. The next slides show what a window looks like and define each group in plain words, and slide 10 shows why the tested ones were left out.</aside>
+</section>

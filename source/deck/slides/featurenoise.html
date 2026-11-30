@@ -1,0 +1,16 @@
+<section id="featurenoise">
+<div class="serape"></div>
+<p class="eyebrow">Feature construction</p>
+<h2>The later feature groups moved the score less than a random seed does</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/32240665a0fa18bdb2f245e2b3b61b7f" alt="Dot plot: change in RMSPE when each of six feature groups is added, three seeds each. Every group's dots straddle zero, inside or just outside a shaded band showing the 0.0015 seed-to-seed spread of the baseline model."></div>
+<div class="side">
+<p class="kicker">Three seeds per test</p>
+<p>Each dot is one seed: the same model with and without the group, on the 85 ordinary stocks.</p>
+<p>The shaded band is how far the unchanged model moves when only its random seed changes.</p>
+<p>Gains in one seed reversed in another. Once current volatility, spread and the clock of variance are in, the rest of the book adds little.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>10</p></div>
+<aside>This is why we stopped adding features. For six groups, each with four to fifteen columns, we added them to the same tree on the same stock folds at three seeds. The dots straddle zero. The shaded band is the noise floor: the same model, same data, only the random seed changed. A single run would have made several of these look like wins. That pushed us to judge every later idea on several seeds and on stock-level counts, not one pooled number.</aside>
+</section>

@@ -1,0 +1,16 @@
+<section id="blend">
+<div class="serape"></div>
+<p class="eyebrow">The final model</p>
+<h2>Specialists everywhere, plus the right net for the regime</h2>
+<div class="row">
+<div class="wtab"><div></div><p class="h">Tree</p><p class="h">Specialists</p><p class="h">Small net</p><p class="h">Wide net</p><div class="rl"><h3>Calm third</h3><p>rv_wap below 0.0024</p></div><p class="c z">0%</p><p class="c" style="background: rgba(30,107,107,0.40);">47%</p><p class="c z">0%</p><p class="c" style="background: rgba(47,93,70,0.44);">53%</p><div class="rl"><h3>Middle third</h3><p>0.0024 to 0.0042</p></div><p class="c z">0%</p><p class="c" style="background: rgba(30,107,107,0.45);">55%</p><p class="c" style="background: rgba(227,163,59,0.22);">17%</p><p class="c" style="background: rgba(47,93,70,0.29);">28%</p><div class="rl"><h3>Wild third</h3><p>above 0.0042</p></div><p class="c z">0%</p><p class="c" style="background: rgba(30,107,107,0.52);">67%</p><p class="c" style="background: rgba(227,163,59,0.32);">33%</p><p class="c z">0%</p></div>
+<div class="side">
+<p class="kicker">Weights in the submitted file</p>
+<p>Each row sums to 100%. Calm windows pair the specialists with the wide net; wild windows with the small net.</p>
+<p>The plain tree gets 0% everywhere: the specialists replace it.</p>
+<p class="note">Fitted without stock 11. Between folds the wild and middle rows move a few points; the calm row swings more (wide net 34–73%).</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>19</p></div>
+<aside>Our final model. Four members, each averaged over five seeds. The blend is a weighted average of their forecasts, with weights that are non-negative and sum to one, chosen to minimise RMSPE, and the weights are allowed to differ by the third of current realized volatility the window falls in. These are the exact weights in the submitted file. In calm windows, below 0.0024, it is 47 percent specialists and 53 percent wide net. In the middle third it is 55 percent specialists, 17 small net, 28 wide net. In wild windows, above 0.0042, it is 67 percent specialists and 33 percent small net, and the wide net gets nothing. So the specialists are the backbone everywhere, and the regime decides which net joins them: the wide net when it is calm, the small net when it is wild. The plain tree gets zero in every regime: once the specialists exist, it adds nothing. It is a soft version of picking a model by regime: every member forecasts every window, only the mix changes. When we scored this out of fold, each fold's weights were fitted on the other four folds. The wild and middle rows move by only a few points from fold to fold; the calm row moves more, with the wide net between 34 and 73 percent, so I would not read too much into the exact calm split. One design note: we left stock 11 out of fitting the weights, because with it in, the weights swung entirely to the wide net to rescue that one stock.</aside>
+</section>

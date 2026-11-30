@@ -1,0 +1,16 @@
+<section id="specialists" class="alt">
+<div class="serape"></div>
+<p class="eyebrow">Specialists</p>
+<h2>Wild windows needed a model of their own</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/4c58d120aeebbeda21f281b045c98f5e" alt="Grouped bars of held-out RMSPE in low, mid and high volatility thirds for the naive forecast, one tree and the specialist trees: low 0.263, 0.245, 0.243; mid 0.288, 0.230, 0.229; high 0.472, 0.241, 0.235."></div>
+<div class="side">
+<p class="kicker">One tree per third of current volatility</p>
+<p>The cuts are set on training stocks only, and a test window is routed by its own current volatility.</p>
+<p>The gain is in the wild third: 0.241 to 0.235 on 17 held-out stocks.</p>
+<p>On all 86 stocks: lower than one tree on 5 of 5 folds and 82 of 86 stocks.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>17</p></div>
+<aside>The first modelling idea that clearly worked. Split windows into thirds by their current volatility and give each third its own tree. The naive forecast is terrible in wild windows, 0.47, because volatility mean-reverts. One tree already fixes most of that. A dedicated high-volatility tree takes it further, from 0.241 to 0.235, while calm and middle windows barely change. On all 86 stocks the specialists beat the single tree on every fold and on 82 of 86 stocks. This is the seed of the regime idea in the final blend.</aside>
+</section>

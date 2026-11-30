@@ -1,0 +1,15 @@
+<section id="failed" class="alt">
+<div class="serape"></div>
+<p class="eyebrow">What did not work</p>
+<h2>An outlier funnel could not see the outliers coming</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/916b6dc98097603e2d80b7fb15bb574a" alt="Left: percent of windows overshot by 1.5 times, by decile of predicted risk, rising only from about 1% to 3.3% against a 1.8% average. Right: best forecast multiplier per decile, all within 2% of 1."></div>
+<div class="side">
+<p class="kicker">Predict an overshoot, then shrink</p>
+<p>A classifier for “forecast more than 1.5 × the outcome” reached an AUC of 0.62. It helped stock 11 and hurt the other 85.</p>
+<p class="note">Also no better: the shorter feature list, the six extra feature groups, k-means path groups, training without stock 11, longer-trained nets inside the blend, and a median or lowest-of-four combiner.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>21</p></div>
+<aside>The most creative idea that failed. Since one outlier stock dominated the error, we tried a funnel: predict which windows our blend will overshoot, and shrink those forecasts. The classifier was barely better than a coin flip, AUC 0.62. Its riskiest tenth of windows overshoots three percent of the time, against two percent on average, and the best correction in every risk bucket is within two percent of doing nothing. A volatility collapse in the next ten minutes is not visible in the current ten. The funnel helped stock 11 and cost the ordinary stocks, so we dropped it. The list at the bottom is the rest of what we tried and rejected on the same evidence standard. The last one is simple combiners: the median of the four members, or the lowest forecast. They need no fitting, but both were worse than the fitted weights on all five folds; the lowest forecast helps stock 11 and hurts everyone else. So the fitted weights do real work.</aside>
+</section>

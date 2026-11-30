@@ -1,0 +1,16 @@
+<section id="difficulty" class="alt">
+<div class="serape"></div>
+<p class="eyebrow">The submitted estimate: 0.233</p>
+<h2>The test stocks have thinner books, and thinner books are harder</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/91cd16a1faa30f6ad7e9f92f2124d481" alt="Left: median best-level size against median spread for train and test stocks; stock 11 sits alone far to the right with no test stock near it. Right: each training stock's RMSPE predicted from its five most similar stocks against the actual value, close to the diagonal."></div>
+<div class="side">
+<p class="kicker">Predict each test stock’s error from its book</p>
+<p>Depth, spread, volatility and activity, from test features only. No test labels.</p>
+<p>Fewer book updates means higher error (correlation −0.60). Test median: 334 updates per window, against 385 in training.</p>
+<p>The 5 most similar training stocks predict a stock’s error 45% better than a constant. Applied to the 26 test stocks: 0.233.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>23</p></div>
+<aside>Two findings from the test set’s features, never its labels. Left: stock 11’s book is about two hundred times deeper than a typical stock’s and three times wider in spread, and no test stock is anywhere near it, so we left it out of the estimate. Right: a stock’s difficulty is predictable from its book profile. The strongest sign is activity: stocks with fewer book updates have higher error. The test stocks are a little thinner than the training stocks. Predicting each test stock’s error from its five most similar training stocks gives 0.233, slightly above the plain median of 0.2315. Every reasonable method we tried landed between 0.231 and 0.237.</aside>
+</section>

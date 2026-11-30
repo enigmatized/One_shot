@@ -1,0 +1,25 @@
+<section id="shallow" class="dark">
+<div class="serape"></div>
+<p class="eyebrow">What shallow trees say about the data</p>
+<h2>A simple rule, applied to every stock</h2>
+<div class="cards">
+<div class="card">
+<p class="tag">Mean reversion</p>
+<h3>Current volatility, pulled toward normal</h3>
+<p>A tree on the 7 volatility columns alone: 0.328 → 0.248. The other 31 columns add 0.248 → 0.237.</p>
+</div>
+<div class="card">
+<p class="tag">Small corrections</p>
+<h3>200 trees, each 3 splits deep</h3>
+<p>Each tree can still combine three features. Boosting adds up many small, mostly separate adjustments.</p>
+</div>
+<div class="card">
+<p class="tag">Robust</p>
+<h3>Deeper trees fit noise</h3>
+<p>Without stock 11, depth 3 to 5 scored the same. On unseen stocks, rules that hold everywhere win.</p>
+</div>
+</div>
+<p class="closer">The data rewards a simple, robust rule. That is also why model structure beat more features.</p>
+<div class="pg"><p>Optiver volatility forecasting</p><p>14</p></div>
+<aside>Why did shallow trees win, and what does that say about the data? The signal is simple. Most of the forecast is: take current volatility and pull it toward normal, because volatility mean-reverts. A tree that sees only the seven volatility columns already takes the error from 0.328 to 0.248; all the other features together add 0.248 to 0.237. A depth-three tree can still capture interactions between three features, and XGBoost adds up two hundred of them, so the model is a sum of many small rules. Deeper trees did not find extra structure, they fit noise, and most of that noise was stock 11: without it, depths three to five scored the same. Because the test stocks are unseen, a simple rule that holds across every stock beats a detailed rule that fits a particular stock. The data rewards a simple, robust rule, and that is also why model structure beat more features.</aside>
+</section>

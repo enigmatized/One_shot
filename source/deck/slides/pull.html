@@ -1,0 +1,17 @@
+<section id="pull">
+<div class="serape"></div>
+<p class="eyebrow">Mean reversion, measured</p>
+<h2>The wilder the window, the harder the pull back</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/7e8873bc5b9cfea729aac2afe5c5920e" alt="Line chart over all 329,352 training windows, grouped into tenths of current realized volatility. The y axis is the median of next-window volatility divided by this window's volatility, with a dashed line at 1 marked naive forecast: next equals now. The calmest tenth sits at 1.07, the second tenth 1.02, the third 0.99, then the line falls steadily: 0.98, 0.96, 0.94, 0.92, 0.90, 0.86, and 0.79 for the wildest tenth."></div>
+<div class="side">
+<p class="kicker">Reading the chart</p>
+<p>Windows grouped by how volatile they are now. Each dot: how the next 10 minutes compared.</p>
+<p>Naive assumes the dashed line. The calmest come back 7% busier, the wildest 21% calmer.</p>
+<p>Learning this curve is most of the job: a tree on the 7 volatility columns alone goes 0.328 → 0.248.</p>
+<p class="note">Medians over 329,352 training windows.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>6</p></div>
+<aside>This makes "pull toward normal" concrete. Take every training window, all 329 thousand, and sort them into ten equal groups by how volatile they are right now, calmest on the left, wildest on the right. For each group, divide the next ten minutes' volatility by this window's volatility and take the median. If the naive forecast, next equals now, were right, every dot would sit on the dashed line at one. It is only right around the third tenth. The calmest windows are followed by windows about 7 percent busier. From there the line falls steadily, and the wildest tenth is followed by windows about 21 percent calmer. So the right forecast is not today's volatility, it is today's volatility times a factor that depends on how unusual today is: a bit above one when it is calm, well below one when it is wild. That factor is what a model has to learn, and it is most of the job. A tree that sees only the seven volatility columns, and so can only learn this kind of curve, takes the error from 0.328 to 0.248 on the 85 ordinary stocks; every other feature we built takes it the last step, to 0.237. Under RMSPE this matters a lot, because a 21 percent overshoot on the wildest windows is a 21 percent error on every one of them. If asked whether this is just regression to the mean: partly, yes. Some windows look wild partly by chance, so the next one looks calmer. For forecasting it does not matter why; the pull is in the data and the model has to learn it.</aside>
+</section>

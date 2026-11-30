@@ -1,0 +1,17 @@
+<section id="selection" class="alt">
+<div class="serape"></div>
+<p class="eyebrow">Feature subset selection</p>
+<h2>Block-removal selection followed a single stock, so we kept all 38</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/ef4c0596f90ffe4f9d33d51db273e501" alt="Left: histogram of each stock's change in RMSPE when the spread block is removed; 66 of 68 ordinary stocks got worse. Right: stock 11 alone improved from 1.19 to 0.78."></div>
+<div class="side">
+<p class="kicker">Rule: drop a block if the five-fold mean improves</p>
+<p>Dropping spread lowered the mean from 0.268 to 0.254, all of it from stock 11.</p>
+<p>66 of the other 68 stocks got worse.</p>
+<p>On 17 untouched stocks the 30-column list lost: 0.2422 against 0.2383 for all 38.</p>
+<p class="note">After this, every decision was also checked stock by stock.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>11</p></div>
+<aside>Our selection method was backward elimination by block: remove a group, and keep it out if the cross-validated mean improves. It dropped four blocks, including spread. Looking stock by stock showed why. Removing spread rescued stock 11, from 1.19 to 0.78, and that one stock moved the mean. Sixty-six of the other sixty-eight stocks got worse. The shorter list then lost on seventeen stocks we had held back. So the selection analysis told us to keep all 38 columns, and taught us to read every later comparison stock by stock as well as pooled.</aside>
+</section>

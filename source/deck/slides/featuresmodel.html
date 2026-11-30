@@ -1,0 +1,23 @@
+<section id="featuresmodel" class="alt">
+<div class="serape"></div>
+<p class="eyebrow">The 38 columns</p>
+<h2>Five questions we ask of every window</h2>
+<div class="tree">
+<div class="root"><p class="big">38</p><p>columns per window</p></div>
+<div class="stem"></div>
+<div class="branches">
+<div class="br c1"><div class="node"><h3>Volatility · 7</h3><p>How much did it move?</p></div><div class="link"></div>
+<div class="leaves"><span class="leaf">Realized vol: WAP, midpoint<b>2</b></span><span class="leaf">WAP vol: first 2 min, last 2 min, difference<b>3</b></span><span class="leaf">Mean squared return<b>1</b></span><span class="leaf">Book updates<b>1</b></span></div></div>
+<div class="br c2"><div class="node"><h3>Spread · 5</h3><p>How unsure is the price?</p></div><div class="link"></div>
+<div class="leaves"><span class="leaf">Average<b>1</b></span><span class="leaf">Peak<b>1</b></span><span class="leaf">Variability<b>1</b></span><span class="leaf">Final value<b>1</b></span><span class="leaf">End − start<b>1</b></span></div></div>
+<div class="br c3"><div class="node"><h3>Trades · 8</h3><p>What actually traded?</p></div><div class="link"></div>
+<div class="leaves"><span class="leaf">Shares, orders, seconds traded, avg size<b>4</b></span><span class="leaf">Trade-price vol<b>1</b></span><span class="leaf">Late vs early volume<b>1</b></span><span class="leaf">Trade price vs WAP<b>1</b></span><span class="leaf">Any trade at all<b>1</b></span></div></div>
+<div class="br c4"><div class="node"><h3>Book size · 6</h3><p>Who is heavier?</p></div><div class="link"></div>
+<div class="leaves"><span class="leaf">Imbalance: average, swings, final, late − early<b>4</b></span><span class="leaf">Depth, best vs second level<b>1</b></span><span class="leaf">Size at best prices<b>1</b></span></div></div>
+<div class="br c5"><div class="node"><h3>Clock of variance · 12</h3><p>When did it move?</p></div><div class="link"></div>
+<div class="leaves"><span class="leaf">Each minute’s share of variance<b>10</b></span><span class="leaf">Variance centre, average second<b>1</b></span><span class="leaf">Heaviest minute’s share<b>1</b></span></div></div>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>7</p></div>
+<aside>Every column we kept answers one of five questions about a window: how much did it move, how unsure is the price, what actually traded, which side is heavier, and when did the movement happen. The 38 columns, group by group; the small number on each piece is how many columns it adds. Volatility is the starting point: realized volatility of the weighted average price and of the plain midpoint, then the WAP over only the first and last two minutes and the difference, so the model sees whether things are heating up or calming down, plus the mean squared return and how many times the book updated. Spread is the cost of crossing the market, ask minus bid divided by price; when it is wide, people are unsure of the price. Trades is what actually changed hands, not just what was quoted, including a flag for windows with no trades at all. Book size and imbalance asks whether buyers or sellers are heavier and how much is waiting at the best prices. The clock of variance asks when the movement happened. We add up the squared one-second WAP moves inside each minute and divide by the window's total: ten shares that add to one. The variance centre is the variance-weighted average second, about 300 if movement was even and higher if it came late; the heaviest share is the largest of the ten, 0.1 if even and 0.6 if one spike. A burst in the last minute and a steady drift can have the same volatility but forecast differently. If asked: WAP is the best bid and ask weighted by the size on the opposite side, and realized volatility is the square root of the summed squared log returns.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="featurestested2" class="alt">
+<div class="serape"></div>
+<p class="eyebrow">Built, tested, left out · 2 of 2</p>
+<h2>Liquidity, bursts and coarser clocks</h2>
+<div class="split">
+<div class="defs">
+<div class="d"><h3>Decomposition and liquidity</h3><p class="n">14 columns</p><p>Did the WAP move because the midpoint moved, or because size shifted between bid and ask? Plus joint stress: a wide spread together with a thin, lopsided book.</p></div>
+<div class="d"><h3>Burst aftermath</h3><p class="n">9 columns</p><p>The 60-second stretch, starting at any second, with the most WAP variance (top chart). Then: variance left after it, price retrace, spread and depth after versus during, and “recovered” or “continued” flags.</p></div>
+<div class="d"><h3>Sampling clocks</h3><p class="n">3 + 6 = 9 columns</p><p>Volatility from prices read every 5, 15 and 30 seconds (3) and their ratios (6). Each second’s bid-ask bounce adds fake movement: at the median, the 30-second reading is 0.75 of the 1-second one (bottom chart).</p></div>
+</div>
+<div class="figbox"><img src="/_blob/9333e5f80864eb8dd9adf09bb6d245b0" alt="Top: squared one-second WAP moves for one window, with the heaviest 60 seconds shaded from second 314 to 374, followed by quieter activity. Bottom: histogram of volatility read every 30 seconds divided by volatility read every second, across training windows; most windows fall below 1, with a median of 0.75."></div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>9</p></div>
+<aside>Part two. Decomposition: the WAP is the midpoint plus a tilt toward the thinner side of the book, so the WAP can move because the price moved or because sizes shifted. These columns separate the two, and the liquidity columns flag combinations, such as a wide spread together with a thin, lopsided book. Burst aftermath: slide a sixty-second window across the ten minutes, starting at any second, and find the stretch with the most variance, shaded at the top. Then measure what happened after it: how much variance came after, whether the price gave back the move, whether the spread and depth went back to normal, and two flags, recovered or continued. The idea is that a shock that heals predicts a calmer next window. It helped on 14 of the 17 held-out stocks, but only in one of three seeds on the cross-validated pool. Sampling clocks: compute volatility from prices read every 5, 15 and 30 seconds instead of every second. Bid-ask bounce adds back-and-forth movement at one second, so the coarser readings are smaller: the median 30-second reading is 0.75 of the one-second one. Interesting, but it did not change the forecast.</aside>
+</section>

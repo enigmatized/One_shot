@@ -1,0 +1,54 @@
+{
+ "base_85": 0.23746120402426182,
+ "base_86": 0.26077781496292274,
+ "volatility_only_85": 0.24840922096167906,
+ "volatility_only_86": 0.26204469556756793,
+ "naive_85": 0.3278561965908758,
+ "groups": [
+  {
+   "group": "Volatility",
+   "n_cols": 7,
+   "drop_change_85": -0.0003543425705030412,
+   "drop_change_86": 3.7298097935956065e-05,
+   "drop_stocks_worse_85": 71,
+   "drop_folds_worse_85": 4,
+   "shuffle_change_85": 0.7310665185447721
+  },
+  {
+   "group": "Spread",
+   "n_cols": 5,
+   "drop_change_85": 0.0015710751063001682,
+   "drop_change_86": -0.010116666889191384,
+   "drop_stocks_worse_85": 84,
+   "drop_folds_worse_85": 4,
+   "shuffle_change_85": 0.0830417835080258
+  },
+  {
+   "group": "Trades",
+   "n_cols": 8,
+   "drop_change_85": 0.002295906078786908,
+   "drop_change_86": 0.013562923199419485,
+   "drop_stocks_worse_85": 79,
+   "drop_folds_worse_85": 5,
+   "shuffle_change_85": 0.028515466021971775
+  },
+  {
+   "group": "Book size and imbalance",
+   "n_cols": 6,
+   "drop_change_85": -0.00010149769758807659,
+   "drop_change_86": 0.005975556880647048,
+   "drop_stocks_worse_85": 54,
+   "drop_folds_worse_85": 4,
+   "shuffle_change_85": 0.0028547317437554176
+  },
+  {
+   "group": "Clock of variance",
+   "n_cols": 12,
+   "drop_change_85": 0.0006758071332160775,
+   "drop_change_86": 0.00552083903395173,
+   "drop_stocks_worse_85": 74,
+   "drop_folds_worse_85": 4,
+   "shuffle_change_85": 0.005775049023881651
+  }
+ ]
+}

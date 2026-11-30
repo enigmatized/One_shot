@@ -1,0 +1,16 @@
+<section id="blendmix">
+<div class="serape"></div>
+<p class="eyebrow">The final model</p>
+<h2>The blend picks a model by volatility regime</h2>
+<div class="row">
+<div class="figbox"><img src="/_blob/a53cd182d7316a03a0b8b4fa998d8818" alt="Stacked bars of blend weights. Left: weights fitted for each held-out fold, about 70% specialists and 30% small net in every fold. Right: weights by third of current volatility; low third about half specialists, half wide net; high third two thirds specialists, one third small net, no wide net."></div>
+<div class="side">
+<p class="kicker">Four models, five seeds each</p>
+<p>Tree, specialists, small net, wide net. Weights are non-negative, sum to one, and are fitted for each third of current volatility.</p>
+<p>Calm windows lean on the wide net. Wild windows lean on the specialists, and the wide net gets nothing.</p>
+<p>Weights for each fold come from the other four folds. The plain tree gets almost no weight.</p>
+</div>
+</div>
+<div class="pg"><p>Optiver volatility forecasting</p><p>18</p></div>
+<aside>Our final model. Four members, each averaged over five seeds. A blend is a weighted average of their forecasts, with weights that are positive and sum to one, chosen to minimise RMSPE. The weights are allowed to differ by volatility regime, which is a soft version of choosing a model by regime: in calm windows the wide net carries about half the weight, in wild windows the specialists carry two thirds and the wide net none. Weights applied to any fold were fitted on the other folds only. The weights barely change from fold to fold, which is the sign they are real, not noise. One design note: we left stock 11 out of fitting the weights, because with it in, the weights swung entirely to the wide net to rescue that one stock.</aside>
+</section>
