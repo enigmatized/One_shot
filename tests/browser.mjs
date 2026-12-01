@@ -46,7 +46,7 @@ try {
     await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.complete?null:new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;}))));
     assert(await page.locator('img').evaluateAll(imgs=>imgs.every(img=>img.naturalWidth>0)),`Broken chart in ${slide.id}`);
     await overflow(`desktop ${slide.id}`);
-    if(['specialists','blendmix','nexttime'].includes(slide.id))await page.screenshot({path:`test-results/${slide.id}-desktop.png`,fullPage:true});
+    if(['windows','specialists','blendmix','nexttime'].includes(slide.id))await page.screenshot({path:`test-results/${slide.id}-desktop.png`,fullPage:true});
   }
   await go('#deep/blend?from=blendmix');
   await page.locator('#blend-regime').selectOption('2');
@@ -69,7 +69,7 @@ try {
   await page.getByRole('link',{name:'Return to slide 5'}).click();assert(page.url().endsWith('#slide/windows'));
   await page.setViewportSize({width:390,height:844});
   await go('#map');await overflow('mobile map');await page.screenshot({path:'test-results/map-mobile.png',fullPage:true});
-  for(const slide of slides){await go(`#slide/${slide.id}`);await overflow(`mobile ${slide.id}`);if(['specialists','nexttime'].includes(slide.id))await page.screenshot({path:`test-results/${slide.id}-mobile.png`,fullPage:true});}
+  for(const slide of slides){await go(`#slide/${slide.id}`);await overflow(`mobile ${slide.id}`);if(['windows','specialists','nexttime'].includes(slide.id))await page.screenshot({path:`test-results/${slide.id}-mobile.png`,fullPage:true});}
   for(const id of ['validation','rmspe','stock11','features','experiments','blend','nested','estimate']){await go(`#deep/${id}?from=scoreboard`);await overflow(`mobile deep ${id}`);}
   await go('#explore/paths');await overflow('mobile lab');await page.screenshot({path:'test-results/lab-mobile.png',fullPage:true});
   await page.emulateMedia({reducedMotion:'reduce'});await go('#slide/cover');assert.equal(await page.locator('#cover-pause').textContent(),'Replay');await page.screenshot({path:'test-results/cover-mobile.png',fullPage:true});
