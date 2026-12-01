@@ -1,3 +1,4 @@
+import { mountVolatility } from './volatility.js';
 const main = document.querySelector('#main');
 const COLORS = ['#2b796d', '#8f9870', '#b46a32'];
 const REGIMES = ['Calm', 'Middle', 'Wild'];
@@ -9,7 +10,7 @@ const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stri
 const visited = new Set(readStorage('one-shot-visited', []));
 const chapters = [
   { title: 'The result', subtitle: 'A question, then a forecast', range: '01—03', start: 'cover', branches: [['validation', 'Why hold out whole stocks?', 'Explain'], ['rmspe', 'What does RMSPE measure?', 'Try it']] },
-  { title: 'The signals', subtitle: 'What a window can tell us', range: '04—12', start: 'features', branches: [['features', 'Inside the 38 features', 'Inspect'], ['paths', 'A landscape of price paths', 'Explore · 3D']] },
+  { title: 'The signals', subtitle: 'What a window can tell us', range: '04—12', start: 'features', branches: [['features', 'Inside the 38 features', 'Inspect'], ['paths', 'A landscape of price paths', 'Explore · 3D'], ['volatility', 'What happens after a wild window?', 'Explore · 3D']] },
   { title: 'The models', subtitle: 'XGBoost, nets and specialists', range: '13—17', start: 'xgb', branches: [['experiments', 'Ideas we left behind', 'Evidence'], ['stock11', 'The stock that moved the score', 'Investigate']] },
   { title: 'The blend', subtitle: 'From specialists to a blend', range: '18—21', start: 'blendmix', branches: [['blend', 'Explore the regime weights', 'Try it'], ['nested', 'How honest is the score?', 'Evidence']] },
   { title: 'The unknown', subtitle: 'Estimating our own error', range: '22—24', start: 'estimate', branches: [['estimate', 'Where 0.2333 comes from', 'Investigate'], ['paths', 'Back to the observations', 'Explore · 3D']] },
@@ -69,14 +70,14 @@ const deep = {
 };
 const slideBranches = {
   cover:['paths','rmspe'],scoreboard:['validation','stock11','blend'],validation:['validation','rmspe','stock11'],
-  features:['features','experiments'],windows:['paths','blend'],pull:['paths','rmspe'],featuresmodel:['features'],
+  features:['features','experiments'],windows:['volatility','paths','blend'],pull:['volatility','paths','rmspe'],featuresmodel:['features'],
   featurestested:['experiments','paths'],featurestested2:['experiments','paths'],featurenoise:['experiments'],selection:['stock11','features'],
   whyfeatures:['features','stock11'],xgb:['experiments','validation'],shallow:['features','paths'],nets:['experiments','stock11'],seeds:['experiments','blend'],
-  specialists:['blend','paths'],blendmix:['blend','nested'],blend:['blend','nested'],blendresult:['nested','stock11'],failed:['experiments','stock11'],
+  specialists:['blend','volatility','paths'],blendmix:['blend','nested'],blend:['blend','nested'],blendresult:['nested','stock11'],failed:['experiments','stock11'],
   estimate:['estimate','stock11'],difficulty:['estimate','stock11'],nexttime:['nested','experiments','paths'],
 };
-const branchTitles = { paths:'Explore paths in 3D',validation:'Why hold out whole stocks?',rmspe:'Understand RMSPE',stock11:'Investigate stock 11',features:'Explore the 38 features',experiments:'Inspect rejected experiments',blend:'Explore regime weights',nested:'Inspect the nested check',estimate:'Understand the test estimate' };
-const branchHref = (id, from='cover') => `#${id==='paths'?'explore':'deep'}/${id}?from=${encodeURIComponent(from)}`;
+const branchTitles = { volatility:'Explore current vs. next volatility in 3D',paths:'Explore paths in 3D',validation:'Why hold out whole stocks?',rmspe:'Understand RMSPE',stock11:'Investigate stock 11',features:'Explore the 38 features',experiments:'Inspect rejected experiments',blend:'Explore regime weights',nested:'Inspect the nested check',estimate:'Understand the test estimate' };
+const branchHref = (id, from='cover') => `#${['paths','volatility'].includes(id)?'explore':'deep'}/${id}?from=${encodeURIComponent(from)}`;
 const legend = () => `<div class="legend">${REGIMES.map((r,i)=>`<span style="--c:${COLORS[i]}">${r}</span>`).join('')}</div>`;
 function breadcrumb(parts) { return `<div class="breadcrumb"><a href="#map">The map</a>${parts.map(([label,href])=>`<span>/</span>${href?`<a href="${href}">${label}</a>`:`<span>${label}</span>`}`).join('')}</div>`; }
 function rememberedSlide() { const id=readStorage('one-shot-last','cover');return slides.some(s=>s.id===id)?id:'cover'; }
@@ -88,7 +89,7 @@ function renderMap(params) {
     <div class="field-preview"><div class="field-head"><span>600 seconds in the market</span><span class="micro">OBSERVED · TRAINING DATA</span></div><div class="canvas-wrap"><canvas id="map-canvas" role="img" aria-label="Observed price paths from 300 sampled training windows, colored by volatility regime."></canvas></div><div class="field-head">${legend()}<button class="btn secondary small" id="map-pause">${reduced.matches?'Replay':'Pause'}</button></div><p class="canvas-caption">Each line is a ten-minute window. Compressed height keeps quiet and extreme paths visible.</p></div></section>
     <section aria-labelledby="map-title"><div class="map-intro"><div><h2 id="map-title">The story has another dimension.</h2><p>Move along the chapters. Branch downward whenever a question catches your eye.</p></div><div class="map-key"><b>━ Main story</b>┆ Optional deeper exploration</div></div>
     <div class="chapter-map">${chapters.map((c,i)=>`<article class="chapter"><a class="chapter-top" href="#slide/${c.start}"><div class="chapter-num"><span>CHAPTER 0${i+1}</span><span>↗</span></div><h3>${c.title}</h3><span class="chapter-range">Slides ${c.range}</span></a><details class="chapter-details" ${params.has('at') && slides.find(s=>s.id===at).chapter===i?'open':''}><summary>${slides.filter(s=>s.chapter===i).length} slides · ${c.subtitle}</summary><ul>${slides.filter(s=>s.chapter===i).map(s=>`<li><a href="#slide/${s.id}" ${params.has('at')&&s.id===at?'aria-current="location"':''}><span>${String(s.index).padStart(2,'0')}</span>${s.title}${visited.has(s.id)?' ✓':''}</a></li>`).join('')}</ul></details><div class="branch-line">${c.branches.map(([id,t,type])=>`<a class="branch-node" href="${branchHref(id,c.start)}"><span class="branch-type">${type}</span>${t}<span class="arrow">↗</span></a>`).join('')}</div></article>`).join('')}</div>
-    <div class="map-bottom"><span><b>24 slides</b> · 8 deeper explanations · 300 observed paths${seen?` · ${seen} slides visited`:''}</span><span>Every branch has a way back. <a href="assets/project-report.html" target="_blank" rel="noopener">Read the full report ↗</a></span></div></section>`;
+    <div class="map-bottom"><span><b>24 slides</b> · 8 deeper explanations · 2 interactive labs${seen?` · ${seen} slides visited`:''}</span><span>Every branch has a way back. <a href="assets/project-report.html" target="_blank" rel="noopener">Read the full report ↗</a></span></div></section>`;
   const anim = animatePaths(document.querySelector('#map-canvas'),{compact:true});
   document.querySelector('#map-pause').onclick = e=>{anim.toggle();e.target.textContent=anim.running?'Pause':'Replay';};
   cleanup=anim.destroy;
@@ -276,7 +277,7 @@ function route() {
   cleanup();cleanup=()=>{};
   document.querySelectorAll('dialog').forEach(d=>{d.close();d.remove();});
   const [path,query='']=location.hash.slice(1).split('?'),[view,id]=path.split('/'),params=new URLSearchParams(query);
-  if(!view||view==='map')renderMap(params);else if(view==='slide')renderSlide(id);else if(view==='deep')renderDeep(id,params);else if(view==='explore'&&id==='paths')renderLab(params);else renderMissing();
+  if(!view||view==='map')renderMap(params);else if(view==='slide')renderSlide(id);else if(view==='deep')renderDeep(id,params);else if(view==='explore'&&id==='paths')renderLab(params);else if(view==='explore'&&id==='volatility'){const from=params.has('from')?validFrom(params):'windows';const slideIndex=slides.find(s=>s.id===from).index;cleanup=mountVolatility({main,from,slideIndex,breadcrumb:breadcrumb([[`Slide ${slideIndex}`,`#slide/${from}`],['Volatility explorer']]),branchHref});}else renderMissing();
   document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===(!view||view==='map'?'map':view==='explore'?'paths':'story');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   document.title=`${main.querySelector('h1')?.textContent.replace(/\s+/g,' ').trim()||'The map'} — One Shot`;
   window.scrollTo(0,0);main.focus({preventScroll:true});

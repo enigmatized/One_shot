@@ -4,6 +4,10 @@ A standalone static presentation of Garrett Peuse’s Optiver project: 24 slides
 eight optional explanations, an opening chapter map, animated observed WAP
 paths, and an interactive 3D landscape with a 2D alternative.
 
+The volatility explorer adds a second 3D view: current realized volatility,
+observed next-window volatility, and mean spread or book size. Open it from the
+chapter map or the branches on slides 5, 6 and 17.
+
 All project material was **copied**. The original Optiver directory is read only
 to the optional exporter and is not needed to build, run, or deploy this site.
 This folder has its own Git repository. Nothing here requires a database,
@@ -43,6 +47,7 @@ different Chromium executable. Screenshots are written to ignored `test-results/
 - `#slide/validation` is a directly shareable slide URL.
 - `#deep/rmspe?from=validation` opens an explanation and preserves its return slide.
 - `#explore/paths?from=windows` opens the path lab.
+- `#explore/volatility?from=windows` opens the volatility explorer.
 - Left/right arrows navigate slides. Links, controls and charts support keyboard
   navigation; Escape closes enlarged charts.
 - Browser back/forward navigation works. Reading progress is stored only in the
@@ -61,10 +66,12 @@ controls inspect existing results rather than refitting research models.
 | --- | --- |
 | `site/index.html` | Application shell and metadata |
 | `site/app.js` | Navigation, map, explanations and canvas interactions |
+| `site/volatility.js`, `site/volatility.css` | Volatility scatterplot, selection, path previews and responsive styles |
 | `site/style.css` | Responsive design and print styles |
 | `site/assets/slides.json` | Content for the 24 slides |
 | `site/assets/slide-overrides.json` | Website revisions preserved during re-export |
 | `site/assets/paths.json` | Compact export of 300 observed training paths |
+| `site/assets/volatility.json` | 1,548 windows with observed next targets, liquidity, and current paths |
 | `site/assets/figures/` | Copied original project figures |
 | `site/assets/project-report.html` | Copied self-contained research report |
 | `source/deck/` | Untouched snapshot of the original slide source |
@@ -106,6 +113,35 @@ Optional re-export, requiring the original dataset plus Python's `polars`,
 
 ```bash
 python3 scripts/export.py --project ../15_optiver_project_2026
+```
+
+## The volatility explorer
+
+The checked-in sample uses NumPy seed 27 to select 18 windows without replacement
+from each of the 86 training stocks (1,548 observations). This gives each stock
+equal representation; counts from the sample do not estimate full-training
+frequencies. All targets and liquidity features are joined by stock/window IDs
+from `workflow_attempt_3/outputs/features_train.parquet`. Next volatility is the
+observed target, never inferred from neighboring time IDs. Its price path is not
+available; the inspection panel displays the current window's observed WAP.
+
+Both volatility axes share bounds and transformations, so the reference plane
+means next RV = current RV in both logarithmic and linear views. The liquidity
+axis uses a logarithmic scale. No observations are clipped. Full-training
+tercile cutoffs classify both current RV and target; validation still derives
+cutoffs inside each training fold. Colors encode current regime.
+
+The chart supports rotation by dragging or keyboard sliders, spread/book-size
+selection, regime and movement filters, 3D/2D views, guided real examples, point
+hover/click, keyboard observation selection, a selectable data table, per-point
+WAP previews, and a downloadable dataset. The sample loads only when the
+explorer is opened and is reused for subsequent visits. No chart library,
+network service or model execution is needed at runtime.
+
+To reproduce this export (requires Python, NumPy, Polars and the original data):
+
+```bash
+python3 scripts/export-volatility.py --project ../15_optiver_project_2026
 ```
 
 ## Publish through Git to Cloudflare Pages
