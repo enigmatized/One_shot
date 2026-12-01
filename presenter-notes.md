@@ -14,9 +14,11 @@ After that the features never change: every bar uses the same 38. Splitting the 
 
 ## Slide 03 — Every score comes from stocks the model never trained on
 
-Three design choices sit under every number. One, out of fold by stock: the 86 training stocks are split into five groups; we train on four, predict the fifth, and rotate, so every stock gets a forecast from a model that never saw it. The test stocks are unseen stocks, so this is the honest rehearsal. A random row split would leak each stock’s usual level of volatility and flatter every model. Two, the weights. RMSPE scores percentage misses, but a tree minimizes squared misses.
+Three design choices sit under every number. One, out of fold by stock: the 86 training stocks are split into five groups; we train on four, predict the fifth, and rotate, so every stock gets a forecast from a model that never saw it. The test stocks are unseen stocks, so this is the honest rehearsal. A random row split would leak each stock’s usual level of volatility and flatter every model.
 
-Take a 10% miss in a calm window, actual 0.001, and in a wild one, actual 0.010. The squared misses are 0.00000001 and 0.000001: the wild window counts a hundred times more, so the tree would only care about wild windows. Multiply each by one over the actual squared and both become 0.01, the squared percentage miss. Now the tree trains on exactly what RMSPE measures. Three: one training stock, stock 11, has an enormous, wide-spread book. It is one percent of the rows but about eighteen percent of the squared error, and it nearly fooled our feature selection.
+Two, we weighted the training errors so the model aims to be equally accurate in percentage terms on calm and wild windows. Otherwise, mistakes in wild windows would matter more simply because their volatility numbers are larger.
+
+Three, one unusual stock, stock 11, made up about 1% of our data but accounted for about 18% of the error feeding into our score. It nearly led us to choose features that helped that one stock while hurting most of the others.
 
 ## Slide 04 — About 90 features built from the book and trades; 38 in the final model
 
