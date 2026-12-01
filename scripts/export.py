@@ -30,7 +30,6 @@ for i, slug in enumerate(order):
     title = (section.find('h2') or section.find('h1') or section.select_one('.statement')).get_text(' ', strip=True)
     eyebrow = section.select_one('.eyebrow')
     label = eyebrow.get_text(' ', strip=True) if eyebrow else ''
-    notes = section.find('aside').get_text(' ', strip=True)
     for node in section.select('aside, .pg, .serape, svg, h1, h2, .eyebrow'): node.decompose()
     for image in section.find_all('img'):
         image['src'] = 'assets/figures/' + images[slug]
@@ -40,13 +39,14 @@ for i, slug in enumerate(order):
         if node.name != 'img': node.attrs.pop('style', None)
     chapter = 0 if i < 3 else 1 if i < 12 else 2 if i < 17 else 3 if i < 21 else 4
     slides.append(dict(id=slug, index=i+1, title=title, label=label,
-                       chapter=chapter, html=section.decode_contents(), notes=notes))
+                       chapter=chapter, html=section.decode_contents()))
+# Presenter notes are maintained separately in root/presenter-notes.md.
 # Keep website-specific editorial changes when refreshing the copied deck.
 overrides_path = assets/'slide-overrides.json'
 overrides = json.loads(overrides_path.read_text()) if overrides_path.exists() else {}
 for slide in slides:
     changes = overrides.get(slide['id'], {})
-    if set(changes) - {'title', 'label', 'html', 'notes'}:
+    if set(changes) - {'title', 'label', 'html'}:
         raise ValueError(f"Unsupported slide override fields: {slide['id']}")
     slide.update(changes)
 (assets/'slides.json').write_text(json.dumps(slides,ensure_ascii=False,indent=2)+'\n')

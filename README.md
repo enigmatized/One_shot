@@ -69,6 +69,7 @@ controls inspect existing results rather than refitting research models.
 | `site/volatility.js`, `site/volatility.css` | Volatility scatterplot, selection, path previews and responsive styles |
 | `site/style.css` | Responsive design and print styles |
 | `site/assets/slides.json` | Content for the 24 slides |
+| `presenter-notes.md` | Speaker explanations for all 24 slides, kept outside the deployed website |
 | `site/assets/slide-overrides.json` | Website revisions preserved during re-export |
 | `site/assets/paths.json` | Compact export of 300 observed training paths |
 | `site/assets/volatility.json` | 1,548 windows with observed next targets, liquidity, and current paths |
@@ -81,9 +82,13 @@ controls inspect existing results rather than refitting research models.
 
 To edit an explanation, update its entry in `site/app.js`. To revise a main slide,
 update its entry in `site/assets/slides.json` and mirror the changed `title`,
-`label`, `html`, or `notes` fields in `site/assets/slide-overrides.json`. The exporter
+`label`, or `html` fields in `site/assets/slide-overrides.json`. The exporter
 applies these overrides after reading the preserved source snapshot, so the
 website revisions survive re-export. The copied source snapshot remains intact.
+
+Read or edit `presenter-notes.md` for your speaking script. Its numbered headings
+match the current slide titles. The notes are not loaded by the website or copied
+into `dist/`; the optional exporter leaves this Markdown file unchanged.
 
 Slides 17–19 explain specialist training and routing, show the held-out evidence,
 and then introduce the blend weights. The closing slide presents final results;

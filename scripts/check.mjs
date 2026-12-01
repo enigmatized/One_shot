@@ -9,7 +9,7 @@ assert.equal(new Set(slides.map(s=>s.id)).size,24);
 assert.equal(columns.length,38);
 assert.equal(paths.paths.length,300);
 for(const slide of slides){
-  assert(slide.title && slide.notes && slide.label);
+  assert(slide.title && slide.label);
   assert(!slide.html.includes('/_blob/'),'Claude-only asset reference remains');
   for(const match of slide.html.matchAll(/src="([^"]+)"/g)) await access(`site/${match[1]}`);
 }
