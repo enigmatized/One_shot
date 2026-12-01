@@ -63,6 +63,7 @@ controls inspect existing results rather than refitting research models.
 | `site/app.js` | Navigation, map, explanations and canvas interactions |
 | `site/style.css` | Responsive design and print styles |
 | `site/assets/slides.json` | Content for the 24 slides |
+| `site/assets/slide-overrides.json` | Website revisions preserved during re-export |
 | `site/assets/paths.json` | Compact export of 300 observed training paths |
 | `site/assets/figures/` | Copied original project figures |
 | `site/assets/project-report.html` | Copied self-contained research report |
@@ -71,10 +72,15 @@ controls inspect existing results rather than refitting research models.
 | `scripts/export.py` | Optional, one-time exporter from the original project |
 | `tests/browser.mjs` | Browser checks for routes and interactions |
 
-To edit an explanation, update its entry in `site/app.js`. To edit a main slide,
-update `site/assets/slides.json`. The copied source snapshot preserves provenance;
-it is not the runtime source of truth. Re-exporting replaces `slides.json`, so
-commit any intentional content edits first.
+To edit an explanation, update its entry in `site/app.js`. To revise a main slide,
+update its entry in `site/assets/slides.json` and mirror the changed `title`,
+`label`, `html`, or `notes` fields in `site/assets/slide-overrides.json`. The exporter
+applies these overrides after reading the preserved source snapshot, so the
+website revisions survive re-export. The copied source snapshot remains intact.
+
+Slides 17–19 explain specialist training and routing, show the held-out evidence,
+and then introduce the blend weights. The closing slide presents final results;
+future work is an optional expandable section.
 
 ## The observed paths
 

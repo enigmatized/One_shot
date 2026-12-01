@@ -10,8 +10,8 @@ const visited = new Set(readStorage('one-shot-visited', []));
 const chapters = [
   { title: 'The result', subtitle: 'A question, then a forecast', range: '01—03', start: 'cover', branches: [['validation', 'Why hold out whole stocks?', 'Explain'], ['rmspe', 'What does RMSPE measure?', 'Try it']] },
   { title: 'The signals', subtitle: 'What a window can tell us', range: '04—12', start: 'features', branches: [['features', 'Inside the 38 features', 'Inspect'], ['paths', 'A landscape of price paths', 'Explore · 3D']] },
-  { title: 'The models', subtitle: 'Simple rules, different errors', range: '13—17', start: 'xgb', branches: [['experiments', 'Ideas we left behind', 'Evidence'], ['stock11', 'The stock that moved the score', 'Investigate']] },
-  { title: 'The blend', subtitle: 'Let the regime choose', range: '18—21', start: 'blendmix', branches: [['blend', 'Explore the regime weights', 'Try it'], ['nested', 'How honest is the score?', 'Evidence']] },
+  { title: 'The models', subtitle: 'XGBoost, nets and specialists', range: '13—17', start: 'xgb', branches: [['experiments', 'Ideas we left behind', 'Evidence'], ['stock11', 'The stock that moved the score', 'Investigate']] },
+  { title: 'The blend', subtitle: 'From specialists to a blend', range: '18—21', start: 'blendmix', branches: [['blend', 'Explore the regime weights', 'Try it'], ['nested', 'How honest is the score?', 'Evidence']] },
   { title: 'The unknown', subtitle: 'Estimating our own error', range: '22—24', start: 'estimate', branches: [['estimate', 'Where 0.2333 comes from', 'Investigate'], ['paths', 'Back to the observations', 'Explore · 3D']] },
 ];
 const deep = {
@@ -48,9 +48,13 @@ const deep = {
     <tr><td>Price-path clusters</td><td>Mostly sorted windows by an already-known variance center.</td></tr><tr><td>Liquidity, reversal, burst and sampling features</td><td>Small gains changed across seeds or depended on stock 11.</td></tr><tr><td>Shorter feature list</td><td>Improved one unusual stock while hurting most others.</td></tr><tr><td>Overshoot-risk funnel</td><td>AUC around 0.62; helped stock 11 and hurt the rest.</td></tr><tr><td>Longer-trained nets in the blend</td><td>Improved individual nets; blend gain stayed below the 0.0005 adoption margin.</td></tr><tr><td>A fifth blend member</td><td>Error correlation of 0.994 with the small net; little new information.</td></tr><tr><td>Median or lowest-of-four forecasts</td><td>Lost to fitted weights on all five folds on the 85 ordinary stocks.</td></tr></tbody></table>
     <div class="callout">A useful blend member makes different mistakes. Improving a model in isolation does not guarantee that it improves the combined forecast.</div>` },
   blend: { label: 'Try it / regime weights', title: 'Different conditions. Different combinations.', intro: 'The submitted model routes each window by its current volatility and combines specialist trees with neural networks.', related: ['nested', 'validation', 'experiments'], html: () => `
+    <h2>First, choose the specialist.</h2><p>Each specialist is a complete XGBoost regressor containing 200 boosted trees, with maximum depth three. All use the same 38 features and model settings. Their training rows differ: one sees calm windows, one middle windows, and one wild windows, pooled across the training stocks.</p>
+    <p>The 1/3 and 2/3 quantiles of current WAP realized volatility on the training rows define the bands. Each held-out fold uses cutoffs from its training side. The next window’s target never chooses the band.</p>
+    <p>There are three specialist fits per seed and five seeds, or 15 XGBoost models. A new window uses its matching specialist from each seed, and those five predictions are averaged into one specialist forecast. The three regimes’ specialist predictions are not averaged together.</p><p><a href="#slide/specialists">See the specialist training and routing diagram on slide 17 ↗</a></p>
+    <h2>Then, choose the blend weights.</h2>
     <p>Four members were considered: a general tree, volatility specialists, a small net, and a wide net. Each member is averaged over five seeds. Non-negative blend weights sum to one within each volatility third.</p>
     <div class="experiment"><p class="eyebrow">Inspect the submitted weights</p><label for="blend-regime">Current volatility regime</label> <select id="blend-regime"><option value="0">Calm · below 0.0024</option><option value="1">Middle · 0.0024–0.0042</option><option value="2">Wild · above 0.0042</option></select><div class="weight-bar" id="weight-bar"></div><p id="weight-reading" aria-live="polite"></p><p class="notice">Rounded weights from the submitted file. This control selects fitted regimes; it does not refit the model.</p></div>
-    <h2>The plain tree gets zero weight.</h2><p>Specialist trees replace the general tree in the final submitted mixture. Calm windows pair specialists with the wide net. Wild windows pair specialists with the small net.</p>
+    <h2>The general XGBoost model gets zero weight.</h2><p>The specialist forecast replaces the general XGBoost forecast in the final submitted mixture. Calm windows pair it with the wide net. Wild windows pair it with the small net. Selecting a specialist and combining its forecast with nets are two separate operations.</p>
     <p>For out-of-fold reporting, weights applied to a fold are fitted using other folds. The stricter nested check also refits the underlying members inside each outer training set.</p><p>These boundaries and weights are specific to this dataset. Fold-to-fold weights vary, especially in the calm regime, where the wide-net share ranges roughly from 34% to 73%.</p><p><a href="assets/weights-by-fold.csv" download>Download the fitted fold weights ↗</a></p>` },
   nested: { label: 'Evidence / a stricter check', title: 'Rebuild the evidence inside each training split.', intro: 'The nested check asks whether the blend’s advantage survives stricter separation when learning its weights.', related: ['validation', 'blend', 'estimate'], html: () => `
     <p>The original weight fitting used predictions from models that could have partly trained on the outer scored fold. To check that dependency, all four members were refitted inside each outer training set, and blend weights were learned only from those inner predictions.</p>
@@ -248,14 +252,15 @@ function installInlineLinks(from) {
   while(walker.nextNode())if(!walker.currentNode.parentElement.closest('a,button,select,option,script,style,canvas,code'))texts.push(walker.currentNode);
   const linked=new Set();
   for(const text of texts){
-    const pattern=/out[- ]of[- ]fold|stock 11|RMSPE|38 columns|38 features/gi;
+    const pattern=/out[- ]of[- ]fold|stock 11|RMSPE|38 columns|38 features|\bspecialists?\b/gi;
     const matches=[...text.textContent.matchAll(pattern)];if(!matches.length)continue;
     const fragment=document.createDocumentFragment();let end=0;
     for(const match of matches){
-      const term=match[0],id=/stock/i.test(term)?'stock11':/RMSPE/i.test(term)?'rmspe':/^38/.test(term)?'features':'validation';
+      const term=match[0],id=/specialist/i.test(term)?'specialists':/stock/i.test(term)?'stock11':/RMSPE/i.test(term)?'rmspe':/^38/.test(term)?'features':'validation';
+      if(id==='specialists'&&from==='specialists')continue;
       if(linked.has(id))continue;
       fragment.append(document.createTextNode(text.textContent.slice(end,match.index)));
-      const link=document.createElement('a');link.href=branchHref(id,from);link.className='inline-branch';link.textContent=term;link.title=branchTitles[id];fragment.append(link);linked.add(id);end=match.index+term.length;
+      const link=document.createElement('a');link.href=id==='specialists'?'#slide/specialists':branchHref(id,from);link.className='inline-branch';link.textContent=term;link.title=id==='specialists'?'How specialist XGBoost models work':branchTitles[id];fragment.append(link);linked.add(id);end=match.index+term.length;
     }
     if(end){fragment.append(document.createTextNode(text.textContent.slice(end)));text.replaceWith(fragment);}
   }

@@ -41,7 +41,15 @@ for i, slug in enumerate(order):
     chapter = 0 if i < 3 else 1 if i < 12 else 2 if i < 17 else 3 if i < 21 else 4
     slides.append(dict(id=slug, index=i+1, title=title, label=label,
                        chapter=chapter, html=section.decode_contents(), notes=notes))
-(assets/'slides.json').write_text(json.dumps(slides,ensure_ascii=False,separators=(',',':'))+'\n')
+# Keep website-specific editorial changes when refreshing the copied deck.
+overrides_path = assets/'slide-overrides.json'
+overrides = json.loads(overrides_path.read_text()) if overrides_path.exists() else {}
+for slide in slides:
+    changes = overrides.get(slide['id'], {})
+    if set(changes) - {'title', 'label', 'html', 'notes'}:
+        raise ValueError(f"Unsupported slide override fields: {slide['id']}")
+    slide.update(changes)
+(assets/'slides.json').write_text(json.dumps(slides,ensure_ascii=False,indent=2)+'\n')
 
 features = pl.read_parquet(project/'workflow_attempt_3/outputs/features_train.parquet', columns=['rv_wap','target'])
 edges = np.quantile(features['rv_wap'].to_numpy(), [1/3,2/3])
