@@ -2,7 +2,13 @@
 
 Read alongside the 24-slide presentation. Each section follows the slide order and uses the title shown in the presentation.
 
+The two optional 3D demonstrations have their own scripts at the end:
+[Path Lab](#3d-demo-a-path-lab) and [Volatility Explorer](#3d-demo-b-volatility-explorer).
+Each includes a short explanation to say aloud, an axis guide, and a demonstration sequence.
+
 ## Slide 01 — Forecasting The Future
+
+**Optional demonstration:** After introducing the results, open “Step inside the price paths.” Use [3D demo A: Path Lab](#3d-demo-a-path-lab).
 
 Open with the three numbers. RMSPE, lower is better. The naive forecast says the next ten minutes look like the last ten: 0.345. Our final model is a blend of XGBoost and neural nets, weighted by volatility regime: 0.244, measured only on stocks each model never trained on. The third number is the estimate we submitted for the hidden test stocks, 0.233, and the last part of the talk explains why it is lower than 0.244. Everything in between is how we got there, including what did not work.
 
@@ -27,6 +33,8 @@ Feature groups, high level. The first five groups are the model: current volatil
 The next slides show what a window looks like and define each group in plain words, and slide 10 shows why the tested ones were left out.
 
 ## Slide 05 — Volatility persists, and wild windows cool off
+
+**Optional demonstration:** After explaining the categories, open “Explore current vs. next volatility in 3D.” Use [3D demo B: Volatility Explorer](#3d-demo-b-volatility-explorer).
 
 This slide defines calm, middle and wild before interpreting persistence. Each observation is one stock in one ten-minute window. Compute the log change in weighted-average price between consecutive observed book updates, square those changes, sum within the window, and take the square root. This is current WAP realized volatility, rv_wap. Pool the 329,352 training-window RV values across the 86 training stocks and calculate their one-third and two-thirds quantiles with NumPy’s default linear interpolation.
 
@@ -163,3 +171,110 @@ Predicting each test stock’s error from its five most similar training stocks 
 Close on the submitted result. The naive forecast scores about 0.345 and the first submitted XGBoost model about 0.261 out of fold on all 86 training stocks. The final regime-weighted blend scores 0.2439, rounded here to 0.244. It improves on the first submitted model in all five folds and on 83 of 86 stocks. Without stock 11 it scores 0.2319. A fully nested weight-fitting check scores 0.2437 on all 86 stocks. The submission contains 99,580 predictions for windows from 26 test stocks.
 
 Our submitted estimate of the hidden-test RMSPE is 0.2333; this is an estimate, not a measured test outcome. Future work is optional: rebuild the blend around tuned, longer-trained nets, fit smoother regime weights, and explore sequence models and more stable feature selection. Those ideas were not part of the submitted result.
+
+## 3D demo A: Path Lab
+
+**When to open it:** From slide 1, click “Step inside the price paths.” The “Path lab” link at the top also opens it. Allow about one minute for the basic demonstration.
+
+### Say this first
+
+> “Each line is one stock’s price journey during one ten-minute window. Left to right shows time, up and down shows the price change, and the third direction lets us arrange separate windows from calmest to wildest. We’re looking at the market activity that our features summarize.”
+
+### What the axes mean
+
+| Part of the chart | Explain it to the class |
+| --- | --- |
+| Left to right | Seconds inside a window: 0 to 600, or ten minutes. |
+| Height | How far the price has moved from its starting point. Above zero means it rose; below zero means it fell. |
+| Front to back | Separate windows, arranged by their current volatility. This direction is a sorting order. |
+| Color | The current window’s category: green is calm, muted olive is middle, and orange is wild. |
+
+All lines start at zero so we can compare their movement despite different starting prices. The price measure is WAP, a price between the best bid and ask that also takes the quoted sizes into account.
+
+The height is shown in **log basis points**. For a simple spoken explanation, say “small units of percentage price change.” A move of about 10 log basis points is roughly 0.1%.
+
+### Walk through it
+
+1. **Rotate the landscape slightly.** Say: “The third direction gives each window its own space, so we can inspect more than one path.”
+2. **Choose “Calm windows,” then “Wild windows.”** Say: “These categories come from the amount of movement during each window. One stock can have both calm and wild windows.”
+3. **Select a line, or move the “Selected window” slider.** Explain the label: “Stock identifies the anonymous stock. Window identifies the ten-minute sample. The number after the slash is the window ID.”
+4. **Change “View” to “2D selected path.”** Say: “Now we can follow just this window from beginning to end.” The 2D view uses a linear height scale shared across the sample.
+5. **Return to the slide.** Say: “The features turn this whole journey into numbers describing how much it moved, when it moved, and what the order book and trades were doing.”
+
+### The distinction to emphasize
+
+> “Finishing higher tells us the price went up. Volatility tells us how much it moved along the way. A price can bounce around and finish where it started, yet still have high volatility.”
+
+A high endpoint alone does not establish that a path is more volatile than another. The up-and-down movements throughout the window determine realized volatility.
+
+### If someone asks about the display
+
+- **Why does the height say “Compressed (asinh)”?** “We squeeze the biggest moves so the quieter paths remain visible. Switch to Linear when comparing actual sizes of moves.” Equal distances in the compressed view do not mean equal price changes.
+- **Are neighboring lines consecutive windows?** “Each line is a separate sample. We arranged them by volatility, so their positions do not establish a sequence in market time.”
+- **How much data is here?** “This view contains 300 real windows from six training stocks, selected to illustrate different paths.” Use the full-dataset analysis on the slides for overall percentages.
+- **Why do the lines have steps?** “We display prices every five seconds and keep the last observed price until the next display point. The volatility calculation uses the original, finer-resolution observations.”
+- **Does the opening animation show the whole market evolving in order?** “It draws separate sampled windows one after another for illustration. Each line still has its own ten-minute clock.”
+
+**One-sentence takeaway:** “This chart shows the raw price journeys that we compress into features before making a forecast.”
+
+## 3D demo B: Volatility Explorer
+
+**When to open it:** From slide 5 or 6, click “Explore current vs. next volatility in 3D.” Allow one to two minutes. Start with “Reset view” if you have already changed the controls.
+
+### Say this first
+
+> “Each dot is one ten-minute window. One direction shows how volatile it is now, another shows how volatile the following window actually became, and the third adds information about liquidity. This lets us explore what tends to happen after calm and wild conditions.”
+
+These dots show recorded training outcomes. The next-window values are the observed answers we are trying to predict. The chart itself does not run a forecasting model.
+
+### What the axes mean
+
+| Part of the chart | Explain it to the class |
+| --- | --- |
+| X: current realized volatility | How much the price moved around during the observed window. |
+| Y: next-window realized volatility | How much it moved around during the following window. |
+| Depth: mean spread | The average gap between the best buying and selling prices, expressed relative to price and displayed in basis points. |
+| Alternative depth: mean book size | The average total quantity quoted at the best bid and best ask. This is one view of the available liquidity. |
+| Color | Whether the **current** window is calm, middle, or wild. |
+
+Here, height means **volatility in the next window**. In the Path Lab, height meant **price change within the current window**. Explain the axes again when moving between the two charts.
+
+### Explain the reference plane
+
+> “The transparent sheet is where next-window volatility would exactly equal current volatility. Below it, things calmed down. Above it, things became more volatile.”
+
+“Calmed down” describes a reduction in volatility. It does not tell us whether the stock price rose or fell.
+
+In the 2D view, that sheet becomes a diagonal line. The same comparison still applies: below the line means lower next-window volatility; above it means higher next-window volatility. This is often the easiest view for introducing the idea.
+
+### Walk through it
+
+1. **Switch “Dimensions” to “2D · current versus next.”** Point out the diagonal line. Say: “The naive forecast assumes next equals current. This line shows where that assumption would be exactly right.”
+2. **Click “Wild, but cooling.”** This selects **Stock 63, Window 21988** and filters the display to currently wild windows whose volatility decreased. Say: “This real example goes from about 0.005035 to 0.004336. That is a drop of about 13.9%, but it is still above our wild cutoff of about 0.004237. It cooled off and stayed wild.”
+3. **Point to the selected observation’s color and category label.** Say: “Orange describes where it started. The label below tells us both the current and following categories.”
+4. **Switch back to 3D and rotate slightly.** Say: “We can add liquidity to the same comparison and inspect how the observations are arranged.” Choose “Mean book size” to change the liquidity measure. Each point keeps its current and next volatility values.
+5. **Click “A jump in volatility.”** Say: “The reverse can also happen: some windows become more volatile and move into a higher category.” The selected example is a particular observation, not the average outcome.
+6. **Click any point and show the panel below.** Say: “We can inspect the exact values and the price path from the window we observed.” The small path chart shows the current window; the next window is represented by its recorded volatility value.
+7. **Return to the slide.** Say: “This is why current volatility is so useful, but using it unchanged as the next forecast leaves room for improvement.”
+
+### Explain the dashed boundaries
+
+The boundaries divide calm, middle, and wild using the same thresholds on both volatility axes:
+
+| Category | Displayed cutoff |
+| --- | --- |
+| Calm | At or below 0.002363 |
+| Middle | Above 0.002363 and at or below 0.004237 |
+| Wild | Above 0.004237 |
+
+Say: “We found these cutoffs by sorting current volatility across all training windows and dividing them into three equally sized groups. We then used those same boundaries to describe the following windows.” The displayed cutoffs are rounded; classification uses full precision. During model validation, cutoffs are learned using each fold’s training data.
+
+### If someone asks about the display
+
+- **Why use logarithmic axes?** “The values vary a lot. A log scale gives similar visual space to the same proportional change: doubling from 0.001 to 0.002 gets the same distance as doubling from 0.01 to 0.02.” The volatility axes can switch to Linear; the liquidity axis stays logarithmic.
+- **Does a wider spread cause the next window to be wilder?** “This chart lets us inspect an association. It does not establish that one caused the other.”
+- **Are the dots the whole dataset?** “There are 1,548 windows here: 18 sampled from each of the 86 training stocks. The slide’s persistence percentages use all 329,352 training windows.” Filtering the chart changes the displayed sample, so its counts should not replace those full-dataset statistics.
+- **Does the third axis show time?** “It shows spread or book size. Each dot already pairs a current window with its following volatility outcome.” Window IDs are sample identifiers; numerical ID order does not establish consecutive market time.
+- **Can we compare the small price previews directly?** “Read their vertical axes first. Each preview adjusts its height range to the selected window.” The preview’s price movement and the main chart’s volatility are different quantities.
+
+**One-sentence takeaway:** “A wild window can become calmer without becoming calm, and this chart lets us inspect exactly what happened.”
